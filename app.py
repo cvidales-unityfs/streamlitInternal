@@ -5,12 +5,8 @@ import pandas as pd
 from components.header import show_header
 from screens.home_screen import show_home_screen
 from screens.fee_modification_screen import show_fee_modification_screen
-from screens.contact_screen import show_contact_screen
 from screens.virtual_account_screen import show_virtual_account_screen
-from screens.transfer_screen import show_transfer_screen
 from screens.transfer_fee_screen import show_transfer_fee_screen
-from screens.transfers_analytics_screen import show_transfers_analytics_screen
-from screens.external_account_screen import show_external_account_screen    
 # --- NUEVO: Función para limpiar los campos de formularios ---
 def limpiar_formularios():
     # Campos del formulario de fee_modification
@@ -43,7 +39,7 @@ def main():
     pantalla_actual = st.session_state.get("pantalla", "Inicio")
     pantalla = st.sidebar.selectbox(
         "Selecciona una pantalla",
-        ["Inicio", "Liquidation Address Fee", "Transfers", "Análisis de Transferencias", "Crear virtual account", "Contacto", "Crear external account"],
+        ["Inicio", "Liquidation Address Fee", "Transfers", "Crear virtual account",],
         key="pantalla"
     )
     # Si la pantalla cambió, limpiar formularios
@@ -64,16 +60,9 @@ def main():
         show_fee_modification_screen()
     elif pantalla == "Transfers":
         show_transfer_fee_screen()
-    elif pantalla == "Crear external account":
-        show_external_account_screen()
-    elif pantalla == "Análisis de Transferencias":
-        show_transfers_analytics_screen()
     elif pantalla == "Crear virtual account":
         show_virtual_account_screen()
-    #elif pantalla == "Transfer":
-    #    show_transfer_screen()
-    elif pantalla == "Contacto":
-        show_contact_screen()
+
 
 if __name__ == "__main__":
     main()
